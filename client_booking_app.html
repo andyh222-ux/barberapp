@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IN THE CHAIR - Book Your Appointment</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333; 
+        }
+        
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+        }
+        
+        .booking-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            margin-top: 40px;
+        }
+        
+        .header { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            padding: 40px 30px; 
+            text-align: center; 
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .booking-form {
+            padding: 40px 30px;
+        }
+        
+        .step {
+            margin-bottom: 40px;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .step-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group { 
+            margin-bottom: 25px; 
+        }
+        
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: #555; 
+            font-size: 1rem;
+        }
+        
+        input, select { 
+            width: 100%; 
+            padding: 15px; 
+            border: 2px solid #e1e5e9; 
+            border-radius: 10px; 
+            font-size: 16px; 
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus, select:focus { 
+            outline: none; 
+            border-color: #667eea; 
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .services-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 15px; 
+            margin-top: 15px; 
+        }
+        
+        .service-card { 
+            border: 2px solid #e1e5e9; 
+            border-radius: 12px; 
+            padding: 20px; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .service-card:hover { 
+            border-color: #667eea; 
+            background: #f8f9ff; 
+            transform: translateY(-2px);
+        }
+        
+        .service-card.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .service-card input { 
+            width: auto; 
+            margin-right: 12px; 
+            margin-bottom: 0;
+        }
+        
+        .service-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .service-details {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .time-slots { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); 
+            gap: 12px; 
+            margin-top: 20px; 
+        }
+        
+        .time-slot { 
+            padding: 15px; 
+            border: 2px solid #e1e5e9; 
+            border-radius: 10px; 
+            text-align: center; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .time-slot:hover { 
+            border-color: #667eea; 
+            background: #f8f9ff; 
+        }
+        
+        .time-slot.selected { 
+            background: #667eea; 
+            color: white; 
+            border-color: #667eea; 
+        }
+        
+        .time-slot.unavailable {
+            background: #f8f9fa;
+            color: #adb5bd;
+            cursor: not-allowed;
+            border-color: #e9ecef;
+        }
+        
+        .summary-box { 
+            background: linear-gradient(135deg, #f8f9ff 0%, #e3f2fd 100%);
+            border: 2px solid #667eea; 
+            border-radius: 15px; 
+            padding: 25px; 
+            margin: 30px 0;
+        }
+        
+        .summary-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .summary-total {
+            border-top: 2px solid #667eea;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .btn { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; 
+            padding: 18px 40px; 
+            border: none; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-size: 1.1rem; 
+            font-weight: 600; 
+            width: 100%; 
+            margin-top: 30px; 
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:disabled {
+            background: #adb5bd;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .alert { 
+            padding: 20px; 
+            border-radius: 12px; 
+            margin: 20px 0; 
+            font-weight: 500;
+        }
+        
+        .alert-success { 
+            background: #d4edda; 
+            border: 1px solid #c3e6cb; 
+            color: #155724; 
+        }
+        
+        .alert-error { 
+            background: #f8d7da; 
+            border: 1px solid #f5c6cb; 
+            color: #721c24; 
+        }
+        
+        .loading {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .booking-form {
+                padding: 30px 20px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-slots {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="booking-card">
+            <div class="header">
+                <h1>IN THE CHAIR</h1>
+                <p>40S Main Street, Yardley, PA 19067</p>
+            </div>
+            
+            <div class="booking-form">
+                <!-- Step 1: Personal Information -->
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Your Information</div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="clientName">Full Name *</label>
+                            <input type="text" id="clientName" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="clientPhone">Phone Number</label>
+                            <input type="tel" id="clientPhone" placeholder="(555) 123-4567">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Select Services -->
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Choose Your Services</div>
+                    </div>
+                    
+                    <div class="services-grid">
+                        <div class="service-card" onclick="toggleService('haircut', this)">
+                            <input type="checkbox" id="haircut" value="haircut" onchange="handleServiceChange()">
+                            <div class="service-name">Classic Haircut</div>
+                            <div class="service-details">30 minutes • $25</div>
+                        </div>
+                        <div class="service-card" onclick="toggleService('beard', this)">
+                            <input type="checkbox" id="beard" value="beard" onchange="handleServiceChange()">
+                            <div class="service-name">Beard Trim</div>
+                            <div class="service-details">15 minutes • $15</div>
+                        </div>
+                        <div class="service-card" onclick="toggleService('shave', this)">
+                            <input type="checkbox" id="shave" value="shave" onchange="handleServiceChange()">
+                            <div class="service-name">Hot Towel Shave</div>
+                            <div class="service-details">45 minutes • $35</div>
+                        </div>
+                        <div class="service-card" onclick="toggleService('wash', this)">
+                            <input type="checkbox" id="wash" value="wash" onchange="handleServiceChange()">
+                            <div class="service-name">Hair Wash & Style</div>
+                            <div class="service-details">20 minutes • $20</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Choose Date & Barber -->
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Select Date & Barber</div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="appointmentDate">Preferred Date *</label>
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="barberSelect">Preferred Barber</label>
+                            <select id="barberSelect">
+                                <option value="any">Any Available</option>
+                                <option value="andrew">Andrew</option>
+                                <option value="chris">Chris</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Choose Time -->
+                <div class="step" id="timeStep" style="display: none;">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Available Times</div>
+                    </div>
+                    
+                    <div id="timeSlots" class="time-slots"></div>
+                    <div id="timeLoading" class="loading" style="display: none;">
+                        Loading available times...
+                    </div>
+                </div>
+
+                <!-- Appointment Summary -->
+                <div id="summaryBox" class="summary-box" style="display: none;">
+                    <div class="summary-title">Appointment Summary</div>
+                    <div id="summaryContent"></div>
+                </div>
+                
+                <button class="btn" id="bookBtn" onclick="bookAppointment()" disabled>
+                    Book Your Appointment
+                </button>
+                
+                <div id="bookingAlert"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let appointments = [];
+        let selectedServices = [];
+        let selectedTime = null;
+        let firebaseLoaded = false;
+        
+        const services = [
+            { id: 'haircut', name: 'Classic Haircut', duration: 30, price: 25 },
+            { id: 'beard', name: 'Beard Trim', duration: 15, price: 15 },
+            { id: 'shave', name: 'Hot Towel Shave', duration: 45, price: 35 },
+            { id: 'wash', name: 'Hair Wash & Style', duration: 20, price: 20 }
+        ];
+        
+        // Initialize app
+        window.addEventListener('load', function() {
+            console.log('App starting...');
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').min = today;
+            document.getElementById('appointmentDate').value = today;
+            
+            // Load appointments from localStorage first
+            loadFromLocalStorage();
+            
+            // Event listeners
+            document.getElementById('appointmentDate').addEventListener('change', function() {
+                console.log('Date changed to:', this.value);
+                updateTimeSlots();
+            });
+            
+            document.getElementById('barberSelect').addEventListener('change', function() {
+                console.log('Barber changed to:', this.value);
+                updateTimeSlots();
+            });
+            
+            console.log('App initialized with', appointments.length, 'appointments');
+        });
+        
+        // Service change handler
+        function handleServiceChange() {
+            console.log('Service checkbox changed');
+            updateSelectedServices();
+            updateSummary();
+            updateTimeSlots();
+        }
+        
+        // Service selection
+        function toggleService(serviceId, cardElement) {
+            console.log('toggleService called for:', serviceId);
+            
+            const checkbox = document.getElementById(serviceId);
+            
+            // Prevent the card click from also triggering the checkbox
+            event.stopPropagation();
+            
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                cardElement.classList.add('selected');
+                console.log('Service selected:', serviceId);
+            } else {
+                cardElement.classList.remove('selected');
+                console.log('Service deselected:', serviceId);
+            }
+            
+            // Trigger the change handler
+            handleServiceChange();
+        }
+        
+        function updateSelectedServices() {
+            selectedServices = [];
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            
+            checkboxes.forEach(cb => {
+                const service = services.find(s => s.id === cb.value);
+                if (service) {
+                    selectedServices.push(service);
+                }
+            });
+        }
+        
+        function updateSummary() {
+            const summaryBox = document.getElementById('summaryBox');
+            
+            if (selectedServices.length === 0) {
+                summaryBox.style.display = 'none';
+                return;
+            }
+            
+            let totalDuration = 0;
+            let totalPrice = 0;
+            let servicesList = '';
+            
+            selectedServices.forEach(service => {
+                totalDuration += service.duration;
+                totalPrice += service.price;
+                servicesList += `
+                    <div class="summary-item">
+                        <span>${service.name}</span>
+                        <span>$${service.price}</span>
+                    </div>
+                `;
+            });
+            
+            const name = document.getElementById('clientName').value;
+            const date = document.getElementById('appointmentDate').value;
+            const barber = document.getElementById('barberSelect').value;
+            const barberName = barber === 'any' ? 'Any Available' : barber.charAt(0).toUpperCase() + barber.slice(1);
+            
+            document.getElementById('summaryContent').innerHTML = `
+                ${name ? `<div class="summary-item"><span>Name:</span><span>${name}</span></div>` : ''}
+                ${date ? `<div class="summary-item"><span>Date:</span><span>${formatDate(date)}</span></div>` : ''}
+                <div class="summary-item"><span>Barber:</span><span>${barberName}</span></div>
+                ${selectedTime ? `<div class="summary-item"><span>Time:</span><span>${selectedTime}</span></div>` : ''}
+                <div style="margin: 15px 0; font-weight: 600;">Services:</div>
+                ${servicesList}
+                <div class="summary-item"><span>Duration:</span><span>${totalDuration} minutes</span></div>
+                <div class="summary-total">
+                    <div class="summary-item">
+                        <span>Total:</span>
+                        <span>$${totalPrice}</span>
+                    </div>
+                </div>
+            `;
+            
+            summaryBox.style.display = 'block';
+            updateBookButton();
+        }
+        
+        function updateTimeSlots() {
+            const date = document.getElementById('appointmentDate').value;
+            
+            console.log('updateTimeSlots called with:', {
+                date: date,
+                selectedServicesCount: selectedServices.length,
+                selectedServices: selectedServices.map(s => s.name)
+            });
+            
+            if (!date || selectedServices.length === 0) {
+                console.log('Hiding time step - missing date or services');
+                document.getElementById('timeStep').style.display = 'none';
+                selectedTime = null;
+                updateSummary();
+                return;
+            }
+            
+            console.log('Showing time step and loading slots...');
+            
+            document.getElementById('timeStep').style.display = 'block';
+            document.getElementById('timeLoading').style.display = 'block';
+            
+            // Generate time slots immediately for better UX
+            setTimeout(() => {
+                const timeSlots = generateTimeSlots(date);
+                const container = document.getElementById('timeSlots');
+                
+                container.innerHTML = '';
+                document.getElementById('timeLoading').style.display = 'none';
+                
+                console.log('Generated', timeSlots.length, 'available time slots');
+                
+                if (timeSlots.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; padding: 20px; color: #666;">No available time slots for this date. Please try another date.</p>';
+                } else {
+                    timeSlots.forEach(time => {
+                        const slot = document.createElement('div');
+                        slot.className = 'time-slot';
+                        slot.textContent = formatTime(time);
+                        slot.onclick = function() { selectTimeSlot(time); };
+                        container.appendChild(slot);
+                    });
+                }
+                
+                // Clear any previously selected time when slots change
+                selectedTime = null;
+                updateSummary();
+            }, 200);
+        }
+        
+        function generateTimeSlots(date) {
+            const slots = [];
+            const selectedBarber = document.getElementById('barberSelect').value;
+            let totalDuration = selectedServices.reduce((sum, service) => sum + service.duration, 0);
+            
+            console.log('Generating slots for:', {
+                date, 
+                barber: selectedBarber, 
+                duration: totalDuration,
+                existingAppointments: appointments.filter(apt => apt.date === date).length
+            });
+            
+            // Generate slots from 9 AM to 5 PM (every 30 minutes)
+            for (let hour = 9; hour < 17; hour++) {
+                for (let minute = 0; minute < 60; minute += 30) {
+                    const timeString = hour.toString().padStart(2, '0') + ':' + minute.toString().padStart(2, '0');
+                    
+                    if (isTimeSlotAvailable(date, timeString, totalDuration, selectedBarber)) {
+                        slots.push(timeString);
+                    }
+                }
+            }
+            
+            console.log('Available slots:', slots.map(s => formatTime(s)));
+            return slots;
+        }
+        
+        function isTimeSlotAvailable(date, time, duration, barber) {
+            const slotsNeeded = Math.ceil(duration / 30);
+            const timeInMinutes = timeToMinutes(time);
+            
+            // Check if the appointment would extend past closing time (5 PM = 17:00)
+            const endTime = timeInMinutes + duration;
+            if (endTime > 17 * 60) {
+                return false;
+            }
+            
+            // Check for conflicts with existing appointments
+            const dayAppointments = appointments.filter(apt => apt.date === date);
+            
+            for (const apt of dayAppointments) {
+                // If "Any Available" is selected, check conflicts with all barbers
+                // If specific barber is selected, only check conflicts with that barber
+                const hasBarberConflict = (
+                    barber !== 'any' && apt.barber !== 'any' && 
+                    apt.barber !== barber
+                );
+                
+                if (hasBarberConflict) {
+                    continue; // No conflict if different barbers
+                }
+                
+                // Check time overlap
+                const aptStartMinutes = timeToMinutes(apt.time);
+                const aptEndMinutes = aptStartMinutes + apt.totalDuration;
+                const slotStartMinutes = timeInMinutes;
+                const slotEndMinutes = timeInMinutes + duration;
+                
+                // Check if there's any overlap
+                if (!(slotEndMinutes <= aptStartMinutes || slotStartMinutes >= aptEndMinutes)) {
+                    return false; // Time conflict found
+                }
+            }
+            
+            return true; // No conflicts found
+        }
+        
+        function addMinutesToTime(time, minutes) {
+            const [hours, mins] = time.split(':').map(Number);
+            const totalMinutes = hours * 60 + mins + minutes;
+            const newHours = Math.floor(totalMinutes / 60);
+            const newMins = totalMinutes % 60;
+            return newHours.toString().padStart(2, '0') + ':' + newMins.toString().padStart(2, '0');
+        }
+        
+        function isTimeConflict(appointment, checkTime) {
+            const aptStart = timeToMinutes(appointment.time);
+            const aptEnd = aptStart + appointment.totalDuration;
+            const checkStart = timeToMinutes(checkTime);
+            const checkEnd = checkStart + 30;
+            
+            return !(checkEnd <= aptStart || checkStart >= aptEnd);
+        }
+        
+        function timeToMinutes(timeString) {
+            const [hours, minutes] = timeString.split(':').map(Number);
+            return hours * 60 + minutes;
+        }
+        
+        function selectTimeSlot(time) {
+            // Remove selection from all slots
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            
+            // Select this slot
+            event.target.classList.add('selected');
+            selectedTime = time;
+            
+            updateSummary();
+        }
+        
+        function updateBookButton() {
+            const btn = document.getElementById('bookBtn');
+            const name = document.getElementById('clientName').value.trim();
+            
+            if (name && selectedServices.length > 0 && selectedTime) {
+                btn.disabled = false;
+                btn.textContent = 'Book Your Appointment';
+            } else {
+                btn.disabled = true;
+                btn.textContent = 'Complete all fields to book';
+            }
+        }
+        
+        function bookAppointment() {
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const date = document.getElementById('appointmentDate').value;
+            const barber = document.getElementById('barberSelect').value;
+            
+            // Final validation
+            if (!name) {
+                showAlert('Please enter your name', 'error');
+                return;
+            }
+            
+            if (selectedServices.length === 0) {
+                showAlert('Please select at least one service', 'error');
+                return;
+            }
+            
+            if (!selectedTime) {
+                showAlert('Please select a time slot', 'error');
+                return;
+            }
+            
+            const totalDuration = selectedServices.reduce((sum, service) => sum + service.duration, 0);
+            const totalPrice = selectedServices.reduce((sum, service) => sum + service.price, 0);
+            
+            // Create appointment with unique ID
+            const appointment = {
+                id: Date.now() + Math.random() * 1000, // Ensure unique ID
+                name: name,
+                phone: phone,
+                date: date,
+                time: selectedTime,
+                barber: barber,
+                services: selectedServices,
+                totalDuration: totalDuration,
+                totalPrice: totalPrice,
+                status: 'confirmed'
+            };
+            
+            appointments.push(appointment);
+            console.log('Appointment created:', appointment);
+            
+            // Save to localStorage
+            saveToLocalStorage();
+            
+            showAlert(`Appointment booked successfully! We'll see you on ${formatDate(date)} at ${formatTime(selectedTime)}.`, 'success');
+            
+            // Reset form after success
+            setTimeout(() => {
+                resetForm();
+            }, 3000);
+        }
+        
+        function resetForm() {
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientPhone').value = '';
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            document.querySelectorAll('.service-card').forEach(card => card.classList.remove('selected'));
+            document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+            
+            selectedServices = [];
+            selectedTime = null;
+            
+            document.getElementById('summaryBox').style.display = 'none';
+            document.getElementById('timeStep').style.display = 'none';
+            updateBookButton();
+        }
+        
+        // Utility functions
+        function formatTime(timeString) {
+            const [hours, minutes] = timeString.split(':');
+            const hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const hour12 = hour % 12 || 12;
+            return `${hour12}:${minutes} ${ampm}`;
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString + 'T00:00:00');
+            return date.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+        
+        function saveToLocalStorage() {
+            try {
+                // Only save real appointments (not sample data)
+                const realAppointments = appointments.filter(apt => apt.id > 2000);
+                localStorage.setItem('inTheChairAppointments', JSON.stringify(realAppointments));
+                console.log('Saved', realAppointments.length, 'real appointments to localStorage');
+            } catch (error) {
+                console.error('Error saving to localStorage:', error);
+            }
+        }
+        
+        function addMinutesToTime(time, minutes) {
+            const [hours, mins] = time.split(':').map(Number);
+            const totalMinutes = hours * 60 + mins + minutes;
+            const newHours = Math.floor(totalMinutes / 60);
+            const newMins = totalMinutes % 60;
+            return newHours.toString().padStart(2, '0') + ':' + newMins.toString().padStart(2, '0');
+        }
+        
+        function isTimeConflict(appointment, checkTime) {
+            const aptStart = timeToMinutes(appointment.time);
+            const aptEnd = aptStart + appointment.totalDuration;
+            const checkStart = timeToMinutes(checkTime);
+            const checkEnd = checkStart + 30;
+            
+            return !(checkEnd <= aptStart || checkStart >= aptEnd);
+        }
+        
+        function timeToMinutes(timeString) {
+            const [hours, minutes] = timeString.split(':').map(Number);
+            return hours * 60 + minutes;
+        }
+        
+        function loadFromLocalStorage() {
+            try {
+                const stored = localStorage.getItem('inTheChairAppointments');
+                if (stored) {
+                    const parsedAppointments = JSON.parse(stored);
+                    if (parsedAppointments && parsedAppointments.length > 0) {
+                        appointments = parsedAppointments;
+                        console.log('Loaded', appointments.length, 'appointments from localStorage');
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading from localStorage:', error);
+            }
+            
+            // Add some sample data for demonstration
+            console.log('Using sample data for time slot availability');
+            const today = new Date().toISOString().split('T')[0];
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+            
+            appointments = [
+                {
+                    id: 1001,
+                    name: 'John Smith',
+                    phone: '555-0123',
+                    date: today,
+                    time: '10:00',
+                    barber: 'andrew',
+                    services: [{ name: 'Classic Haircut', duration: 30, price: 25 }],
+                    totalDuration: 30,
+                    totalPrice: 25,
+                    status: 'confirmed'
+                },
+                {
+                    id: 1002,
+                    name: 'Mike Johnson',
+                    phone: '555-0456',
+                    date: today,
+                    time: '14:30',
+                    barber: 'chris',
+                    services: [{ name: 'Beard Trim', duration: 15, price: 15 }],
+                    totalDuration: 15,
+                    totalPrice: 15,
+                    status: 'confirmed'
+                },
+                {
+                    id: 1003,
+                    name: 'David Wilson',
+                    phone: '555-0789',
+                    date: tomorrow,
+                    time: '11:00',
+                    barber: 'andrew',
+                    services: [{ name: 'Hot Towel Shave', duration: 45, price: 35 }],
+                    totalDuration: 45,
+                    totalPrice: 35,
+                    status: 'confirmed'
+                }
+            ];
+            
+            // Don't save sample data to localStorage - let it be populated by real bookings
+        }
+        
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('bookingAlert');
+            alertDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                alertDiv.innerHTML = '';
+            }, 5000);
+        }
+        
+        // Update book button when name changes
+        document.getElementById('clientName').addEventListener('input', updateBookButton);
+    </script>
+</body>
+</html>
